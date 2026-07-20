@@ -1,0 +1,48 @@
+【每小时盯盘】2026-07-06 07:42 (UTC 23:42)
+
+━━ 大盘定调 ━━
+Regime: headwind_tightening | F&G: 29 Fear | 风险预算: research_only, 防御日
+CMC100 24h: +0.98% | Altcoin season: 51 | BTC ETF 5日净流出 $970.6M
+宏观: 科技股/AI capex疑虑主导risk-off，黄金坚挺提供部分硬资产轮动支撑，NFP前市场谨慎
+定性: 防御日，逆风环境，做空顺势但需等反弹到阻力，做多仅限有强确认的轧空标的，仓位小于等于30%
+
+━━ 【做多机会】━━
+
+1. SLX — 轧空构建中，未到操作点
+   现价: $0.2068 | Perp bias: bullish | 轧空信号清晰
+   结构: funding -0.25%(极端负)，14d OI +106%，合约CVD +61.66M vs 现货CVD -95.67M(现货卖出被合约买盘吸收=轧空逻辑)
+   清算: 上方压力 0.2216(+7.2%)，下方支撑 0.1973(-4.6%)
+   K线: 4h range中点(6.65%位置)，无形态确认，1h短期偏空下行
+   ! 未到操作点: 价格在range中间，不追。等回踩$0.1916支撑(medium strength)或$0.1833确认企稳再进
+   触发做多: 价格回踩$0.185-0.192区间且出现4h企稳信号(下影线/吞没)
+
+━━ 【做空机会】━━
+
+2. KORU — 反弹到阻力+拥挤多头衰竭，接近操作点
+   现价: $633.10 | Perp bias: bearish | 做空逻辑清晰但数据有缺失
+   结构: price 14d -40.35% 但 OI 暴涨 +25550%(多头死扛)，funding +0.371%(极端正，多头付天价资金费)
+   清算: 下方压力 573.2(-9.1%，巨大下行清算簇)，上方 635.2(+0.75%)
+   K线: 4h数据不足(仅70根)，1h fallback显示range 99.4%位置 near resistance，Bullish Engulfing未验证
+   关键位: 阻力 631.54(medium，已略突破)/644.18(medium, role-flip)，支撑 619.58(high)/614.57(low)
+   ! 接近但未到操作点: 价格刚刚突破631.54阻力，需确认是否假突破。等两种确认之一:
+     a) 价格回落到631.54下方=假突破确认 -> entry $628-630, stop $645, T1 $620, T2 $574
+     b) 价格反弹到644.18二次阻力受阻 -> entry $640-643, stop $655, T1 $620, T2 $574
+   R/R: 方案a约2.2(可进)，方案b约2.5(更优)
+   ! 做空风险更高务必带止损 | spot CVD数据缺失，confidence降级，仓位小于等于2x
+
+━━ 【被砍候选】━━
+- LAB: OI/market-cap仅2.86%，合约影响力低，kline range中点无触发，多空信号不明确，剔除
+- NAKA: RSI 80.84过热+过度延伸，等回踩再评估
+- ES: RSI 81.32过热+无催化剂(narrative score 1/10)，过度延伸
+- USELESS: spot contradicted -> L-005派发陷阱，多空皆砍
+- TCC: 24h涨幅5049%妖币，liquidity仅$1.32M，高风险
+- UKOIL: 无现货数据，无法评估
+
+━━ 总结 ━━
+防御日，整体观望为主。SLX轧空逻辑干净但需等回踩，挂限价$0.185-0.192等待；KORU做空逻辑强但需等反弹到644阻力或确认假突破631，不追空。其余候选均因过热/数据缺失/信号矛盾被砍。
+
+研究参考，非交易建议。
+
+── 📊 本次 cost ──
+skill调用 13次: daily_market_overview x1, altcoin_scanner_perp x1, altcoin_breakout_scanner_spot x1, perp_contract_analysis x3, detect_spot_perp_flow_divergence x3, kline_pattern_recognition x3, detect_liquidation_cluster_risk x1
+预估 ~52 credits (13x4)，token消耗约 25K 输入 + 4K 输出 = 29K total，预估成本 ~$0.15

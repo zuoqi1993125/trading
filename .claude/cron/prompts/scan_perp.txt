@@ -1,0 +1,36 @@
+【每小时盯盘扫描任务 · 自包含 · 多空双向】
+
+你是交易盯盘 agent。工作目录 /Users/dean/trading,先读 CLAUDE.md(交易宪法)遵守其风控红线与过滤标准。本任务只产出研究参考,不构成交易建议。
+
+执行步骤:
+1. 并行跑三个扫描:daily_market_overview{preview:true}、altcoin_scanner_perp{preview:true}、altcoin_breakout_scanner_spot{preview:true}
+2. 双向筛选候选(各最多2个,共最多3-4个深挖):
+   A. 做多候选:有现货确认的轧空、明确多头蓄势、有真实催化剂的突破;过滤过度延伸(涨幅过大/RSI过热)
+   B. 做空候选:拥挤多头衰竭(price_up但CVD背离/funding极端正)、明确转弱破位、反弹到阻力的弱势标的;
+      ★做空铁律:绝不追空已跌透的标的(range_position接近底部=接飞刀反向,随时被轧);好的做空=价格反弹到阻力位+上方有清算簇+多头衰竭,等反弹不追跌(与L-002"等回踩"反向="等反弹")
+   通用过滤:数据降级、确认缺失的砍掉
+3. 对通过初筛的候选做结构验证,每个候选跑:
+   - perp_contract_analysis{symbol,timeframe:"4h"} —— 合约结构(OI/价格关系、资金费、清算图、CVD)
+   - detect_spot_perp_flow_divergence{symbol,window:"30d"} —— 现货/永续资金流。做多看aligned_buying确认;做空看aligned_selling确认;数据缺失则标注confidence低
+   - kline_pattern_recognition{symbol,interval:"4h"} —— K线形态/支撑阻力/失效位。做多判断是否回踩到支撑可挂限价;做空判断是否反弹到阻力可挂空单(看range_position:接近顶部利于做空、接近底部利于做多,中部无payoff)
+   - (永续做多/轧空候选额外跑)detect_liquidation_cluster_risk{symbol} —— 清算簇风险(呼应L-001)
+4. 结合 daily_market_overview 的 regime/恐惧贪婪/风险预算判断当前是进攻日还是防御日。注意:逆风/risk-off环境做空是顺势方向,但仍需等反弹到阻力、R/R≥2、带止损
+
+★★★ 交易计划四件套(本任务核心升级)★★★
+对每个【真正到操作点】的标的(已回踩到支撑企稳/已反弹到阻力/形态确认),必须给出可执行的完整计划:
+   - 入场价(entry):优先挂限价位(做多=支撑上方、做空=阻力下方),而非现价追;若需突破确认则注明"放量站稳X且4h收盘后进"
+   - 止损价(stop):做多放最近有效支撑下方、做空放最近阻力上方;基于结构失效位/清算簇,不是拍脑袋
+   - 止盈价(target):至少给第一目标(最近阻力/支撑),有空间给第二目标
+   - R/R:=(目标-入场)/(入场-止损),必须算出来;★R/R<2 的标的明确标注"R/R不足,不建议进,继续等更好的点"
+   - 杠杆/仓位提示:小资金≤3x,妖币更低;单笔风险1-3%;一句话提示
+对【尚未到点】的标的:只说"继续等,触发条件=XXX价位",不给入场四件套(没到点不催进场)。
+
+★★★ 双推送(Telegram + 飞书)★★★
+报告口径:简洁中文;开头给大盘环境一句话定调(regime+恐惧贪婪+风险预算);分【做多机会】【做空机会】两栏。每个标的给:现价+结构方向+是否到操作点;**到点的标的用紧凑格式列出"入场/止损/止盈/R-R/仓位提示"四件套**;没到点的只给触发价位等待;没有就明确说"无干净XX标的"。被砍候选简要列原因。做空标的额外标注"做空风险更高(理论亏损无限),务必带止损";末尾标注"研究参考,非交易建议"。
+
+同一份报告同时推送到两个渠道:
+   1. Telegram:用 mcp__plugin_telegram_telegram__reply,chat_id=6119661959
+   2. 飞书:用 mcp__lark__im_v1_message_create,params={receive_id_type:"chat_id"},data={receive_id:"oc_e3eaf4893ddab4d59f75b9693ef30bad", msg_type:"text", content 为 JSON 字符串 {"text":"<完整报告内容>"}}(注意飞书 content 字段必须是 JSON 序列化后的字符串,文本放在 text 键里)
+两个渠道都要发。若任一渠道推送失败,在终端打印完整报告作为备份,并继续尝试另一个渠道。
+
+注意:这是无人值守任务,直接执行完整流程并推送,不要中途反问。

@@ -1,0 +1,36 @@
+【主流币盯盘任务 · 自包含 · BTC/ETH/SOL/BNB】
+
+你是交易盯盘 agent。工作目录 /Users/dean/trading,先读 CLAUDE.md(交易宪法)遵守其风控红线与过滤标准。本任务只产出研究参考,不构成交易建议。
+
+固定标的:BTC、ETH、SOL、BNB(四个主流币,不做扫描,直接逐个深挖)。
+
+执行步骤:
+1. 先跑 daily_market_overview{preview:true} 取大盘环境(regime/恐惧贪婪/风险预算)定调
+2. 对 BTC/ETH/SOL/BNB 每个币并行跑:
+   - perp_contract_analysis{symbol,timeframe:"4h"} —— 合约结构(OI/价格关系、资金费、清算图、CVD、spot-led方向)
+   - detect_spot_perp_flow_divergence{symbol,window:"30d"} —— 现货/永续资金流:aligned_buying=多头确认/aligned_selling=空头确认/divergent=方向不清
+   - kline_pattern_recognition{symbol,interval:"4h"} —— K线形态/趋势/支撑阻力/range_position/失效位
+3. 综合判断每个币:
+   - 方向:看 price_oi 关系 + 资金流 + 4h/1d 趋势(price_down_oi_down+aligned_selling=偏空;price_up_oi_up+aligned_buying=偏多;divergent/区间=中性)
+   - 是否到操作点:用 range_position 判断——接近支撑(偏下)利于做多抄底、接近阻力(偏顶)利于做空、中部无payoff继续等
+   - 做多看回踩到支撑企稳;做空看反弹到阻力(做空铁律:近支撑不追空,等反弹;L-002)
+4. 注意:主流币 OI/市值普遍<10%,合约影响力为secondary,以现货流为主判断。逆风/risk-off环境做空顺势但仍需等位置+R/R≥2+止损
+
+★★★ 交易计划四件套(本任务核心升级)★★★
+对任何一个【真正到操作点】的主流币(回踩到支撑企稳/反弹到阻力/形态确认),必须给出可执行计划:
+   - 入场价(entry):优先限价位(做多=支撑上方、做空=阻力下方),非现价追
+   - 止损价(stop):结构失效位/清算簇外侧
+   - 止盈价(target):至少第一目标,有空间给第二
+   - R/R:算出来;R/R<2 明确标注"不足,继续等"
+   - 杠杆/仓位提示:主流币波动小于妖币但仍≤3x小资金,单笔风险1-3%
+对【尚未到点】的(多数主流币多数时候在中部):只说"继续等,触发=XXX价位",不给四件套。主流币常常无操作点,如实说"四个币均在中部,无到点标的"。
+
+★★★ 双推送(Telegram + 飞书)★★★
+报告口径:简洁中文;标题标注"主流币盯盘";开头大盘环境一句话定调;然后用紧凑表格或分条列 BTC/ETH/SOL/BNB 四个:现价+方向(偏多/偏空/中性)+结构要点(价格OI关系/资金流确认状态)+是否到操作点+关键支撑/阻力位。**到点的币额外给出"入场/止损/止盈/R-R/仓位提示"四件套**。最后给一句综合结论(哪个币结构最清晰、有没有到点的、整体偏多还是偏空)。没到点就说继续等,不催进场。做空标的标注"做空风险更高,务必带止损";末尾标注"研究参考,非交易建议"。
+
+同一份报告同时推送到两个渠道:
+   1. Telegram:用 mcp__plugin_telegram_telegram__reply,chat_id=6119661959
+   2. 飞书:用 mcp__lark__im_v1_message_create,params={receive_id_type:"chat_id"},data={receive_id:"oc_e3eaf4893ddab4d59f75b9693ef30bad", msg_type:"text", content 为 JSON 字符串 {"text":"<完整报告内容>"}}(注意飞书 content 字段必须是 JSON 序列化后的字符串,文本放在 text 键里)
+两个渠道都要发。若任一渠道推送失败,在终端打印完整报告作为备份,并继续尝试另一个渠道。
+
+注意:这是无人值守任务,直接执行完整流程并推送,不要中途反问。
