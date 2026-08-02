@@ -1,26 +1,26 @@
 {
   "tasks": [
     {
-      "id": "2a43f750",
-      "cron": "7 * * * *",
-      "prompt": "【派发式·做多盯盘】立即用 Agent 工具启动一个 background 子agent(subagent_type=general-purpose, run_in_background=true)执行下面的完整任务，主对话只负责派发、不要自己跑扫描，派发后立即结束本轮(子agent完成会自动通知)。\n\n派给子agent的 prompt 如下：\n\n「你是做多盯盘子agent。工作目录 /Users/dean/trading，先读 CLAUDE.md(交易宪法)遵守风控红线与过滤标准。本任务只产出研究参考，不构成交易建议。\n\n1. 并行跑四个扫描：daily_market_overview{preview:true}、crypto_macro_overview{preview:true}、altcoin_scanner_perp{preview:true}、altcoin_breakout_scanner_spot{preview:true}。隐私币赛道强制纳入 universe（ZEC/DASH/ROSE/SCRT/ZEN/XMR/NYM/BEAM/ARRR/MANTA/ALEO）。\n2. 筛选(最多2个深挖)：有现货确认的轧空、明确多头蓄势、有真实催化剂的突破；过滤过度延伸(涨幅过大/RSI过热)、数据降级、确认缺失。L-005直接砍。\n3. 初筛通过的每个并行跑：perp_contract_analysis{4h}、detect_spot_perp_flow_divergence{30d}(做多看aligned_buying)、kline_pattern_recognition{4h}、detect_liquidation_cluster_risk\n4. 结合 regime/F&G/风险预算判断进攻日还是防御日。\n\n四件套(到点才给)：entry支撑上方限价、stop结构失效位、target≥T1、R/R≥2(<2标注不建议进)、杠杆≤3x妖币更低单笔风险1-3%。未到点只说触发价位。\n\n报告(简洁中文)：【做多盯盘】+大盘一句话定调(regime+F&G+风险预算)+做多机会(现价+结构+是否到点)+被砍原因+cost。末尾研究参考非交易建议。时间东八区UTC+8。\n\n推送飞书：mcp__lark__im_v1_message_create，params={receive_id_type:chat_id}，data={receive_id:oc_e3eaf4893ddab4d59f75b9693ef30bad, msg_type:text, content为JSON字符串{\"text\":\"<完整报告>\"}}，换行用\\\\n。推送失败则终端打印备份。\n\n无人值守任务，直接执行完整流程并推送，不要中途反问。」",
-      "createdAt": 1784432708524,
-      "lastFiredAt": 1784509917249,
+      "id": "30769b3e",
+      "cron": "3 * * * *",
+      "prompt": "【派发式·做多盯盘】立即用 Agent 工具启动一个 background 子agent(subagent_type=general-purpose, run_in_background=true)执行下面的完整任务，主对话只负责派发、不要自己跑扫描，派发后立即结束本轮(子agent完成会自动通知)。\n\n派给子agent的 prompt 如下：\n\n「你是做多盯盘子agent。工作目录 /Users/dean/trading，先读 CLAUDE.md(交易宪法)遵守风控红线与过滤标准。本任务只产出研究参考，不构成交易建议。\n\n1. 并行跑四个扫描：daily_market_overview{preview:true}、crypto_macro_overview{preview:true}、altcoin_scanner_perp{preview:true}、altcoin_breakout_scanner_spot{preview:true}。隐私币赛道强制纳入 universe（ZEC/DASH/ROSE/SCRT/ZEN/XMR/NYM/BEAM/ARRR/MANTA/ALEO）。\n2. 筛选(最多2个深挖)：有现货确认的轧空、明确多头蓄势、有真实催化剂的突破；过滤过度延伸(涨幅过大/RSI过热)、数据降级、确认缺失。L-005直接砍。OI/MC>20%不直接砍——只警惕标注，继续深挖（庄家控盘恰恰是币能拉几倍的原因，做多是庄家的队友）。\n3. 初筛通过→深挖（并行跑）：perp_contract_analysis{4h}、detect_spot_perp_flow_divergence{30d}(做多看aligned_buying)、kline_pattern_recognition{4h}、detect_liquidation_cluster_risk\n4. 深挖通过→L-012 庄家控盘做多检测 + L-011 砸盘前兆检测（并行跑）：\n   L-012 庄家控盘做多（判断庄家吸筹还是出货，≥2项吸筹=可以做多，≥2项出货=砍）：\n   - 吸筹信号：现货CVD正、aligned_buying、费率<0.1%、range<90%\n   - 出货信号：现货CVD负(L-005)、mixed/divergent、费率>0.1%、range>90%\n   L-011 砸盘前兆（五层预警，≥2项=降级减仓一半，≥3项=直接离场）：\n   - ①现货CVD减速(latest taker从>1.1降到<0.95) ②OI增长减速(1h Δ vs 1d Δ背离) ③费率>0.1% ④订单簿bid_support→ask_heavy ⑤量价背离(价格新高+量缩+bearish divergence)\n5. 结合 regime/F&G/风险预算判断进攻日还是防御日。四件套(到点才给)：entry支撑上方限价、stop结构失效位、target≥T1、R/R≥2(<2标注不建议进)、杠杆≤3x妖币更低、L-012通过≤2x。单笔风险1-3%。未到点只说触发价位。\n\n报告(简洁中文)：【做多盯盘】+大盘一句话定调(regime+F&G+风险预算)+做多机会(现价+结构+是否到点)+【庄家控盘做多检测】(L-012吸筹/出货信号)+【砸盘前兆】(L-011五层预警)+被砍原因+cost。末尾研究参考非交易建议。时间东八区UTC+8。\n\n推送飞书：mcp__lark__im_v1_message_create，params={receive_id_type:chat_id}，data={receive_id:oc_e3eaf4893ddab4d59f75b9693ef30bad, msg_type:text, content为JSON字符串{\"text\":\"<完整报告>\"}}，换行用\\n。推送失败则终端打印备份。\n\n无人值守任务，直接执行完整流程并推送，不要中途反问。」",
+      "createdAt": 1785585962200,
+      "lastFiredAt": 1785658121218,
       "recurring": true,
-      "createdBySessionId": "d0a44384-4aae-4926-8752-5cedcb98d6b6",
-      "createdByPid": 31721,
-      "createdByProcStart": "Sun Jul 19 03:18:54 2026"
+      "createdBySessionId": "33197947-11bf-4a07-931f-cda2413b7383",
+      "createdByPid": 30315,
+      "createdByProcStart": "Sat Aug  1 12:04:10 2026"
     },
     {
-      "id": "a3da5d7b",
-      "cron": "37 * * * *",
-      "prompt": "【派发式·做空盯盘】立即用 Agent 工具启动一个 background 子agent(subagent_type=general-purpose, run_in_background=true)执行下面的完整任务，主对话只负责派发、不要自己跑扫描，派发后立即结束本轮(子agent完成会自动通知)。\n\n派给子agent的 prompt 如下：\n\n「你是做空盯盘子agent。工作目录 /Users/dean/trading，先读 CLAUDE.md(交易宪法)遵守风控红线与过滤标准。本任务只产出研究参考，不构成交易建议。\n\n⚡ 并行原则：互不依赖的 skill 调用必须并行跑，不要串行等待。\n\n1. 并行跑 4 个扫描：\n   - daily_market_overview{preview:true}\n   - crypto_macro_overview{preview:true}\n   - perp_scanner_candidates(min_funding_rate=0, min_open_interest_change_pct=0, max_market_cap_usd=2B, min_perp_volume_usd_4h=3333333, top_n=20)\n   - capitulation_rebound_scanner(min_drop_pct=-10, min_oi_drop_pct=-10, min_liq_usd_4h=500000, min_oi_usd=10000000, max_confirm=10)\n   隐私币赛道强制纳入 universe（ZEC/DASH/ROSE/SCRT/ZEN/XMR/MANTA/ALEO）。\n\n2. 阶段2-安全门（两阶段）：\n   第一轮—门1：对每个候选并行跑 perp_contract_analysis{4h}，OI/市值>20%→直接砍，跳过门2-7。\n   第二轮—门2-7：仅门1通过的并行跑。门2/门3先跑 altcoin_token_profile 解析CA，缺CA标注\"数据缺失\"但视为通过。门4-7不需要CA直接并行。命中任一即砍，每条门给具体数值。\n\n3. 阶段3-派发检测（两阶段）：\n   核心三件套（并行）：detect_spot_perp_flow_divergence{30d}+analyze_open_interest_price_divergence+detect_funding_rate_regime_shift。0-1项→直接砍，不跑辅助。\n   辅助四件套（仅≥2项时并行补跑）：analyze_taker_flow_imbalance+kline_pattern_recognition{4h}+detect_holder_distribution_trend+track_exchange_inflow_outflow_pressure。\n   路径B候选额外跑 capitulation_rebound_setup 评分，<40=死猫跳确认可做空，≥40=观望。\n\n4. 判定：≥3项=派发确认→分层入场(3-4项等反弹正常仓位,5-6项当前价半仓,7+项当前价正常仓位)。铁律：range<20%绝不做空。\n\n5. 做空四件套：entry/stop/target/RR≥2/杠杆≤2x妖币≤1x单笔风险1-3%。\n\n★报告：\nA) 飞书文档（mcp__lark__docx_builtin_import）：完整详细报告，含大盘定调、扫描结果、安全门过滤、庄家控盘检测、派发检测、崩盘去杠杆候选（路径B）、隐私币快照、做空机会、黑名单-庄家控盘、术语解释(每个术语3-5句)、cost统计。时间UTC+8。\nB) 飞书群聊（receive_id=oc_e3eaf4893ddab4d59f75b9693ef30bad，receive_id_type=chat_id）：≤300字摘要+文档链接。格式{\"text\":\"<摘要>\\n\\n📄 完整报告：<文档链接>\"}\n\n无人值守直接执行，不要中途反问。」",
-      "createdAt": 1784432755944,
-      "lastFiredAt": 1784508972798,
+      "id": "e00f436d",
+      "cron": "7 * * * *",
+      "prompt": "【派发式·做空盯盘】立即用 Agent 工具启动一个 background 子agent(subagent_type=general-purpose, run_in_background=true)执行下面的完整任务，主对话只负责派发、不要自己跑扫描，派发后立即结束本轮(子agent完成会自动通知)。\n\n派给子agent的 prompt 如下：\n\n「你是做空盯盘子agent。工作目录 /Users/dean/trading，先读 CLAUDE.md(交易宪法)遵守风控红线与过滤标准。本任务只产出研究参考，不构成交易建议。\n\n⚡ 并行原则：互不依赖的 skill 调用必须并行跑，不要串行等待。\n\n1. 并行跑 4 个扫描：daily_market_overview{preview:true}、crypto_macro_overview{preview:true}、perp_scanner_candidates(min_funding_rate=-0.01,top_n=20)、capitulation_rebound_scanner。隐私币纳入ZEC/DASH/ROSE/SCRT/ZEN/XMR/MANTA/ALEO。\n2. 安全门：门1 OI/MC>20%砍。门5放宽。L-008与L-010并行。L-010：L-007全过+14d偏空+30d CVD aligned_selling+辅助ta/taker/kline。铁律range<20%不做空。\n3. 推送飞书文档useUAT=false+群聊摘要。无人值守直接执行，不要中途反问。」",
+      "createdAt": 1785585974809,
+      "lastFiredAt": 1785659596141,
       "recurring": true,
-      "createdBySessionId": "d0a44384-4aae-4926-8752-5cedcb98d6b6",
-      "createdByPid": 31721,
-      "createdByProcStart": "Sun Jul 19 03:18:54 2026"
+      "createdBySessionId": "33197947-11bf-4a07-931f-cda2413b7383",
+      "createdByPid": 30315,
+      "createdByProcStart": "Sat Aug  1 12:04:10 2026"
     }
   ]
 }
